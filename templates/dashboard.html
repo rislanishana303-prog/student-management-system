@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+  <h1 class="h2 mb-0">Dashboard</h1>
+  <a class="btn btn-primary" href="{% url 'student_add' %}">Add student</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-4"><div class="panel stat"><div class="figure">{{ total_students }}</div><div class="caption">Total students</div></div></div>
+  <div class="col-sm-6 col-lg-4"><div class="panel stat"><div class="figure">{{ active_students }}</div><div class="caption">Active students</div></div></div>
+  <div class="col-sm-12 col-lg-4"><div class="panel stat"><div class="figure">{{ course_count }}</div><div class="caption">Courses with students</div></div></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="panel p-3">
+      <h2 class="h5">Recent registrations</h2>
+      {% if recent_students %}
+      <div class="table-responsive">
+        <table class="table mb-0">
+          <thead><tr><th>Student</th><th>Course</th><th>Registered</th></tr></thead>
+          <tbody>
+          {% for s in recent_students %}
+            <tr>
+              <td><a href="{% url 'student_detail' s.pk %}">{{ s.name }}</a></td>
+              <td>{{ s.course }}</td>
+              <td>{{ s.created_at|date:"d M Y" }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="text-muted mb-0">No students yet. <a href="{% url 'student_add' %}">Add the first student</a>.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="panel p-3">
+      <h2 class="h5">Students by course</h2>
+      {% for c in course_summary %}
+        <div class="d-flex justify-content-between py-2 {% if not forloop.last %}border-bottom{% endif %}">
+          <span>{{ c.course }}</span>
+          <span class="fw-semibold">{{ c.total }}</span>
+        </div>
+      {% empty %}
+        <p class="text-muted mb-0">Course counts appear here once students are added.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

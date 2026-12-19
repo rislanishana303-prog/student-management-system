@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="mx-auto" style="max-width: 460px;">
+  <h1 class="h3 mb-3">{{ title }}</h1>
+  <p>{{ text }}</p>
+  <a class="btn btn-primary" href="{% url link_name %}">{{ link_text }}</a>
+</div>
+{% endblock %}

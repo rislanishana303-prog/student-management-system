@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'student_list' %}">&larr; Back to list</a>
+
+<div class="card card-body mt-3" style="max-width: 720px;">
+  <div class="d-flex gap-4 flex-wrap">
+    {% if student.photo %}
+      <img src="{{ student.photo.url }}" alt="{{ student.name }}" width="160" height="160" class="rounded object-fit-cover">
+    {% endif %}
+    <div>
+      <h1 class="h3">{{ student.name }}</h1>
+      <p class="mb-1"><strong>Email:</strong> {{ student.email }}</p>
+      <p class="mb-1"><strong>Phone:</strong> {{ student.phone }}</p>
+      <p class="mb-1"><strong>Date of birth:</strong> {{ student.date_of_birth|date:"d M Y" }}</p>
+      <p class="mb-1"><strong>Gender:</strong> {{ student.get_gender_display }}</p>
+      <p class="mb-1"><strong>Course:</strong> {{ student.course }}</p>
+      <p class="mb-1"><strong>Status:</strong> {{ student.get_status_display }}</p>
+      <p class="mb-1"><strong>Address:</strong> {{ student.address|default:"Not provided" }}</p>
+      <p class="mb-0"><strong>Registered:</strong> {{ student.created_at|date:"d M Y, H:i" }}</p>
+    </div>
+  </div>
+  <div class="mt-3">
+    <a class="btn btn-primary" href="{% url 'student_update' student.pk %}">Edit</a>
+    <a class="btn btn-outline-danger" href="{% url 'student_delete' student.pk %}">Delete</a>
+  </div>
+</div>
+{% endblock %}

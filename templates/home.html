@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Student Management System{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Every student record, in one place.</h1>
+  <p class="lead my-4">Register students, keep their details and photographs up to date, and see live numbers on your dashboard.</p>
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary btn-lg me-2" href="{% url 'dashboard' %}">Open dashboard</a>
+    <a class="btn btn-outline-primary btn-lg" href="{% url 'student_add' %}">Add a student</a>
+  {% else %}
+    <a class="btn btn-primary btn-lg me-2" href="{% url 'login' %}">Log in</a>
+    <a class="btn btn-outline-primary btn-lg" href="{% url 'signup' %}">Create an account</a>
+  {% endif %}
+</section>
+
+<section class="row g-4 pb-4">
+  <div class="col-md-4"><div class="feature"><h2 class="h5">Add and update records</h2><p class="mb-0">Name, contact details, course and a profile photo for every student.</p></div></div>
+  <div class="col-md-4"><div class="feature"><h2 class="h5">Secure access</h2><p class="mb-0">Only logged-in staff can view or change student records.</p></div></div>
+  <div class="col-md-4"><div class="feature"><h2 class="h5">Live dashboard</h2><p class="mb-0">Totals and course-wise counts, straight from the database.</p></div></div>
+</section>
+{% endblock %}
