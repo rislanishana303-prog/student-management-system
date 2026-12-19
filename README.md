@@ -41,3 +41,4 @@ Python, Django, MySQL, PyMySQL, Pillow, HTML, CSS, Bootstrap
 - `templates/` HTML pages
 - `static/` CSS
 - `media/` uploaded photographs (not uploaded to GitHub)# student-management-system
+# student-management-system
