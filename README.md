@@ -40,4 +40,4 @@ Python, Django, MySQL, PyMySQL, Pillow, HTML, CSS, Bootstrap
 - `accounts/` register, login and password forms
 - `templates/` HTML pages
 - `static/` CSS
-- `media/` uploaded photographs (not uploaded to GitHub)
+- `media/` uploaded photographs (not uploaded to GitHub)# student-management-system
